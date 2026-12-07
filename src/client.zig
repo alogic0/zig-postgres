@@ -227,6 +227,10 @@ pub const PgClient = struct {
         const endpoint = try connectEndpoint(io, options.host, options.port);
         const stream = endpoint.stream;
         errdefer stream.close(io);
+        // A small trailing write can complete a PostgreSQL request. Send it
+        // immediately so the server can respond without waiting for a TCP ACK.
+        const no_delay: c_int = 1;
+        try std.posix.setsockopt(stream.socket.handle, std.posix.IPPROTO.TCP, std.posix.TCP.NODELAY, std.mem.asBytes(&no_delay));
 
         const read_buf = try allocator.alloc(u8, BUFFER_SIZE);
         errdefer allocator.free(read_buf);

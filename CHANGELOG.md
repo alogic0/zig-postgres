@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enable TCP_NODELAY on PostgreSQL client connections before the TLS or startup handshake.
+
 - Prefer an available authenticated pool connection before opening a new one.
 - Add checked text and typed scalar getters for owned and borrowed rows.
   Legacy permissive getters remain available and are deprecated for removal or

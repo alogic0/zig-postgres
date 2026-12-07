@@ -109,6 +109,24 @@ fn churn(pool: *pg.Pool) !void {
         }
     }
 }
+test "pool opens PostgreSQL sockets with TCP_NODELAY" {
+    if (@import("builtin").os.tag != .linux) return error.SkipZigTest;
+    const io = t.io;
+    var peer = try Peer.init(io, 1);
+    defer peer.close();
+    var server = try io.concurrent(Peer.serve, .{&peer});
+    defer server.cancel(io) catch {};
+    const pool = try pg.Pool.init(t.allocator, io, peer.config(1));
+    defer pool.deinit();
+    const client = try pool.acquire();
+    defer pool.release(client);
+    var value: c_int = 0;
+    var len: std.os.linux.socklen_t = @sizeOf(c_int);
+    const result = std.os.linux.getsockopt(client.stream.socket.handle, std.posix.IPPROTO.TCP, std.posix.TCP.NODELAY, std.mem.asBytes(&value), &len);
+    try t.expectEqual(std.os.linux.E.SUCCESS, std.os.linux.errno(result));
+    try t.expectEqual(@as(c_int, 1), value);
+}
+
 test "ready idle connection wins over an earlier empty slot without reconnect" {
     const io = t.io;
     var peer = try Peer.init(io, 2);
