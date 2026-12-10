@@ -2,12 +2,12 @@
     .name = .postgres,
     .version = "0.3.0",
     .fingerprint = 0x156a8775becb1dd7,
-    .minimum_zig_version = "0.17.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         // Verification tooling only; the public runtime module imports none.
         .process = .{
-            .url = "git+https://github.com/alogic0/zig-process.git#e9fcfccecc84f44a362b12de1bee78258b1e811f",
-            .hash = "process-0.6.1-BnTYqMjtAgBVigoM1rPejjGnCcLGv25lTJpl9MH9pLzf",
+            .url = "git+https://github.com/alogic0/zig-process.git#7a4aefcfe1ebf5bad1f2fb3a3dacf97027110f9d",
+            .hash = "process-0.6.1-BnTYqMjtAgCcnyQknfNvHADy4Plwjhfvv1f40MfUctIL",
         },
     },
     .paths = .{ "build.zig", "build.zig.zon", ".zigversion", "src", "examples", "tests", "tools", "README.md", "CHANGELOG.md", "LICENSE", "CONTRIBUTING.md", "docs" },

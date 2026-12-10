@@ -227,7 +227,7 @@ const text = try borrowed.getTyped([]const u8, 2); // until next()/close()
 
 `zig build ci -j4 --summary all` remains offline (loopback peers, no Docker or
 PostgreSQL). `zig build test-live -j4` is opt-in and requires Linux/amd64, Docker,
-Zig 0.17.0 and, for `-Dtls=true`, the OpenSSL 3 runtime and `openssl` CLI. Repeat
+Zig 0.17.1 and, for `-Dtls=true`, the OpenSSL 3 runtime and `openssl` CLI. Repeat
 with `-Doptimize=safe`, `-Dtls=true`, and both. No application repository, schema
 lease or existing application database is used. Zig fetches the verification
 helper pinned in `build.zig.zon`.

@@ -2,7 +2,7 @@
     .name = .consumer,
     .version = "0.0.0",
     .fingerprint = 0x705b37274687cf77,
-    .minimum_zig_version = "0.17.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .postgres = .{ .path = "../.." },
     },

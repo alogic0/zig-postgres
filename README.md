@@ -1,6 +1,6 @@
 # zig-postgres
 
-A PostgreSQL wire protocol v3 client for Zig 0.17.0, with connection pooling,
+A PostgreSQL wire protocol v3 client for Zig 0.17.1, with connection pooling,
 bound parameters, transactions, streaming rows, and optional verified TLS.
 The runtime is written in Zig and has no third-party Zig dependencies.
 
